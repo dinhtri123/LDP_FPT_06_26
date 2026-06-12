@@ -17,7 +17,7 @@
 
       <nav class="header-nav" aria-label="Điều hướng chính">
         <a href="#">27+ CHUYÊN NGÀNH</a>
-        <a href="#">ĐĂNG KÝ</a>
+        <a href="#" data-popup-open>ĐĂNG KÝ</a>
         <a href="#">HỌC BỔNG 2026</a>
         <a class="hotline" href="tel:0981725836">HOTLINE: 0981725836</a>
       </nav>
@@ -54,7 +54,7 @@
           data-major-title="Thiết kế đồ họa"></button>
         <button class="map-hotspot" type="button" style="--x: 20.5%; --y: 30.9%; --w: 13.5%; --h: 4.2%;"
           data-major-title="Ngôn ngữ"></button>
-        <button class="map-hotspot" type="button" style="--x: 51.3%; --y: 29.4%; --w: 17%; --h: 4.3%;"
+        <button class="map-hotspot" type="button" style="--x: 51.3%; --y: 29.6%; --w: 17%; --h: 4.3%;"
           data-major-title="Công nghệ Kỹ thuật cơ khí"></button>
         <button class="map-hotspot" type="button" style="--x: 60.1%; --y: 39.3%; --w: 17%; --h: 4.2%;"
           data-major-title="Quản trị Du lịch lữ hành"></button>
@@ -70,9 +70,9 @@
           data-major-title="Quản trị vận tải và Dịch vụ Logistics"></button>
         <button class="map-hotspot" type="button" style="    --x: 50.2%;--y: 85.7%;--w: 18%;--h: 4.2%;"
           data-major-title="Các ngành khác"></button>
-        <button class="map-info-hotspot" type="button" style="--x: 82.5%;--y: 36.2%;--w: 21%;--h: 9%;"
+        <button class="map-info-hotspot" type="button" style="--x: 82.5%; --y: 39.5%; --w: 22%; --h: 4%;"
           aria-label="Học bổng 2K8" data-scholarship-open></button>
-        <a class="map-info-hotspot" href="campuses.html" style="    --x: 90%;--y: 58%;--w: 18%;--h: 8%;"
+        <a class="map-info-hotspot" href="campuses.html" style="  --x: 90%;--y: 60.5%;--w: 20%;--h: 4%;"
           aria-label="13 cơ sở học"></a>
 
         <div class="map-hotspots--mobile">
@@ -100,9 +100,9 @@
             data-major-title="Quản trị vận tải và Dịch vụ Logistics"></button>
           <button class="map-hotspot" type="button" style="--x: 61%;--y: 80.7%;--w: 35%;--h: 4.8%;"
             data-major-title="Các ngành khác"></button>
-          <button class="map-info-hotspot" type="button" style="--x: 82.5%;--y: 27.2%;--w: 31%;--h: 8%;"
+          <button class="map-info-hotspot" type="button" style="  --x: 82.5%;--y: 29.5%;--w: 33%;--h: 3%;"
             aria-label="Học bổng 2K8" data-scholarship-open></button>
-          <a class="map-info-hotspot" href="campuses.html" style="--x: 92%;--y: 43%;--w: 16%;--h: 8%;"
+          <a class="map-info-hotspot" href="campuses.html" style="--x: 92%;--y: 45%;--w: 17%;--h: 4%;"
             aria-label="13 cơ sở học"></a>
         </div>
       </div>
@@ -240,6 +240,10 @@
     </div>
   </footer>
 
+  <button class="fixed-register-cta" type="button" aria-label="Đăng ký tư vấn" data-popup-open>
+    <img src="images/cta-dk.png" alt="">
+  </button>
+
   <aside class="bottom-stats">
     <div class="bottom-stats__inner">
       <div class="bottom-stats__headline">97,7% SINH VIÊN CÓ VIỆC LÀM SAU TỐT NGHIỆP</div>
@@ -288,73 +292,91 @@
         </svg>
       </button>
 
-      <article class="scholarship-card scholarship-card--image">
-        <div class="scholarship-card__content">
-          <h2 class="scholarship-card__title" id="scholarshipTitle">Học bổng Next Gen</h2>
-          <p class="scholarship-card__lead">Giảm <strong>50%</strong> học phí Học Kì I</p>
-          <p class="scholarship-card__value">Trị giá lên đến <strong>7.500.000đ</strong></p>
-          <h3>Điều kiện áp dụng</h3>
-          <ul>
-            <li>Có điểm trung bình từ <strong>7.0</strong> trở lên ở ít nhất <strong>01</strong> môn học trong các môn
-              sau: Toán, Ngữ văn, Vật lý, Hóa học, Lịch sử, Địa lý, Giáo dục kinh tế pháp luật hoặc GDCD, Tin học, Tiếng
-              Anh.</li>
-            <li>Dữ liệu xét học bạ được tính theo học kỳ 2 lớp 11 hoặc học kỳ 1 lớp 12</li>
-            <li>Hoặc là nhóm 2–3 học sinh cùng học tại một trường THPT, cùng đăng ký nhập học FPT Polytechnic trong cùng
-              đợt tuyển sinh.</li>
-          </ul>
-        </div>
-        <img class="scholarship-card__image" src="images/hocbong_img1.jpg" alt="Sinh viên nhận học bổng Next Gen">
-      </article>
+      <div class="scholarship-stack">
+        <div class="scholarship-stack__stage">
+          <article class="scholarship-card scholarship-card--image">
+            <div class="scholarship-card__content">
+              <h2 class="scholarship-card__title" id="scholarshipTitle">Học bổng Next Gen</h2>
+              <p class="scholarship-card__lead">Giảm <strong>50%</strong> học phí Học Kì I</p>
+              <p class="scholarship-card__value">Trị giá lên đến <strong>7.500.000đ</strong></p>
+              <h3>Điều kiện áp dụng</h3>
+              <ul>
+                <li>Có điểm trung bình từ <strong>7.0</strong> trở lên ở ít nhất <strong>01</strong> môn học trong các
+                  môn
+                  sau: Toán, Ngữ văn, Vật lý, Hóa học, Lịch sử, Địa lý, Giáo dục kinh tế pháp luật hoặc GDCD, Tin học,
+                  Tiếng
+                  Anh.</li>
+                <li>Dữ liệu xét học bạ được tính theo học kỳ 2 lớp 11 hoặc học kỳ 1 lớp 12</li>
+                <li>Hoặc là nhóm 2–3 học sinh cùng học tại một trường THPT, cùng đăng ký nhập học FPT Polytechnic trong
+                  cùng
+                  đợt tuyển sinh.</li>
+              </ul>
+            </div>
+            <img class="scholarship-card__image" src="images/hocbong_img1.jpg" alt="Sinh viên nhận học bổng Next Gen">
+          </article>
 
-      <article class="scholarship-card scholarship-card--talent">
-        <div class="scholarship-card__top">
-          <div>
-            <h2 class="scholarship-card__title">Học bổng<br>Tài năng trẻ</h2>
-          </div>
-          <div class="scholarship-card__offer">
-            <p>Ưu đãi học phí <strong>3 kỳ đầu</strong></p>
-            <strong>Tổng giá trị học bổng lên đến<br /> <span>35.820.000đ</span></strong>
-          </div>
-        </div>
-        <div class="scholarship-card__bottom">
-          <div class="scholarship-card__content">
-            <h3>Điều kiện áp dụng</h3>
-            <ul>
-              <li>Thí sinh phải có chứng nhận hoặc kết quả chính thức do Ban Tổ chức cuộc thi/sự kiện công bố.</li>
-              <li>Đối với thí sinh tham gia cuộc thi Liên Quân Mobile Tournament: Phải đạt hạnh kiểm Khá trở lên trong
-                học kỳ xét tuyển hoặc năm học gần nhất.</li>
-              <li>Đối với thí sinh tham gia hình thức “Phỏng vấn học bổng”:<br />- Có điểm trung bình từ 6.5 trở lên ở
-                ít nhất 01 môn trong các môn: Toán, Ngữ văn, Vật lý, Hóa học, Lịch sử, Địa lý, Giáo dục công dân, Tin
-                học;<br />- Điểm xét học bạ được tính theo học kỳ 2 lớp 11 hoặc học kỳ 1 lớp 12.<br />- Thí sinh phải
-                tham gia phỏng vấn theo yêu cầu của ban tuyển sinh</li>
-              <li>*Mức học bổng được xác định theo giải thưởng hoặc thứ hạng của thí sinh, căn cứ vào kết quả chính thức
-                do Ban Tổ chức công bố.</li>
-            </ul>
-          </div>
-          <img class="scholarship-card__phone" src="images/hocbong_img2.png" alt="Minh họa mức học bổng tài năng trẻ">
-        </div>
-      </article>
+          <article class="scholarship-card scholarship-card--talent">
+            <div class="scholarship-card__top">
+              <div>
+                <h2 class="scholarship-card__title">Học bổng<br>Tài năng trẻ</h2>
+              </div>
+              <div class="scholarship-card__offer">
+                <p>Ưu đãi học phí <strong>3 kỳ đầu</strong></p>
+                <strong>Tổng giá trị học bổng lên đến<br /> <span>35.820.000đ</span></strong>
+              </div>
+            </div>
+            <div class="scholarship-card__bottom">
+              <div class="scholarship-card__content">
+                <h3>Điều kiện áp dụng</h3>
+                <ul>
+                  <li>Thí sinh phải có chứng nhận hoặc kết quả chính thức do Ban Tổ chức cuộc thi/sự kiện công bố.</li>
+                  <li>Đối với thí sinh tham gia cuộc thi Liên Quân Mobile Tournament: Phải đạt hạnh kiểm Khá trở lên
+                    trong
+                    học kỳ xét tuyển hoặc năm học gần nhất.</li>
+                  <li>Đối với thí sinh tham gia hình thức “Phỏng vấn học bổng”:<br />- Có điểm trung bình từ 6.5 trở lên
+                    ở
+                    ít nhất 01 môn trong các môn: Toán, Ngữ văn, Vật lý, Hóa học, Lịch sử, Địa lý, Giáo dục công dân,
+                    Tin
+                    học;<br />- Điểm xét học bạ được tính theo học kỳ 2 lớp 11 hoặc học kỳ 1 lớp 12.<br />- Thí sinh
+                    phải
+                    tham gia phỏng vấn theo yêu cầu của ban tuyển sinh</li>
+                  <li>*Mức học bổng được xác định theo giải thưởng hoặc thứ hạng của thí sinh, căn cứ vào kết quả chính
+                    thức
+                    do Ban Tổ chức công bố.</li>
+                </ul>
+              </div>
+              <img class="scholarship-card__phone" src="images/hocbong_img2.png"
+                alt="Minh họa mức học bổng tài năng trẻ">
+            </div>
+          </article>
 
-      <article class="scholarship-card scholarship-card--image scholarship-card--talent">
-        <h2 class="scholarship-card__title">Học bổng Gen Z Sáng Tạo</h2>
-        <div class="scholarship-card__bottom">
-          <div class="scholarship-card__content">
-            <h3>Điều kiện áp dụng</h3>
-            <ul>
-              <li>Sản phẩm do cá nhân thực hiện, nội dung thể hiện được sự sáng tạo, hiểu biết về ngành học tương ứng.
-              </li>
-              <li>Ưu tiên các nhóm ngành về Ngôn ngữ, Chip & Bán dẫn, AI, Công nghệ kỹ thuật ô tô, Kế toán tài chính.
-              </li>
-              <li>Sản phẩm phải đáp ứng các yêu cầu kỹ thuật tối thiểu: Video 30-90 giây, độ phân giải 720p; Poster/ảnh
-                1080x1080px; Thuyết trình 5-12 slide.</li>
-              <li>Điểm trung bình từ 6.5 ở ít nhất một môn Toán, Văn, Lý, Hóa, Sử, Địa, GDCD hoặc Giáo dục kinh tế pháp
-                luật, Tin học, Điểm xét theo HK2 lớp 11 hoặc HK1 lớp 12.</li>
-            </ul>
-          </div>
-          <img class="scholarship-card__image" src="images/hocbong_img3.jpg"
-            alt="Sinh viên nhận học bổng Gen Z sáng tạo">
+          <article class="scholarship-card scholarship-card--image scholarship-card--talent">
+            <h2 class="scholarship-card__title">Học bổng Gen Z Sáng Tạo</h2>
+            <div class="scholarship-card__bottom">
+              <div class="scholarship-card__content">
+                <h3>Điều kiện áp dụng</h3>
+                <ul>
+                  <li>Sản phẩm do cá nhân thực hiện, nội dung thể hiện được sự sáng tạo, hiểu biết về ngành học tương
+                    ứng.
+                  </li>
+                  <li>Ưu tiên các nhóm ngành về Ngôn ngữ, Chip & Bán dẫn, AI, Công nghệ kỹ thuật ô tô, Kế toán tài
+                    chính.
+                  </li>
+                  <li>Sản phẩm phải đáp ứng các yêu cầu kỹ thuật tối thiểu: Video 30-90 giây, độ phân giải 720p;
+                    Poster/ảnh
+                    1080x1080px; Thuyết trình 5-12 slide.</li>
+                  <li>Điểm trung bình từ 6.5 ở ít nhất một môn Toán, Văn, Lý, Hóa, Sử, Địa, GDCD hoặc Giáo dục kinh tế
+                    pháp
+                    luật, Tin học, Điểm xét theo HK2 lớp 11 hoặc HK1 lớp 12.</li>
+                </ul>
+              </div>
+              <img class="scholarship-card__image" src="images/hocbong_img3.jpg"
+                alt="Sinh viên nhận học bổng Gen Z sáng tạo">
+            </div>
+          </article>
         </div>
-      </article>
+        <div class="scholarship-stack__spacer" aria-hidden="true"></div>
+      </div>
     </section>
   </div>
 

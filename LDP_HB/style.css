@@ -78,7 +78,7 @@ body.modal-open {
   padding-top: 130px;
   padding-bottom: 200px;
   padding-inline: 15px;
-  background-image: url('images/bg-map.png');
+  background-image: url("images/bg-map.png");
   background-repeat: no-repeat;
   background-position: top;
   background-size: 100%;
@@ -87,11 +87,11 @@ body.modal-open {
 }
 
 .page-main::before {
-  content: '';
+  content: "";
   position: absolute;
   left: 0;
   bottom: -4px;
-  background-image: url('images/main-img-bottom.png');
+  background-image: url("images/main-img-bottom.png");
   background-repeat: no-repeat;
   background-size: contain;
   background-position: bottom left;
@@ -102,11 +102,11 @@ body.modal-open {
 }
 
 .page-main::after {
-  content: '';
+  content: "";
   position: absolute;
   right: 0px;
   bottom: -4px;
-  background-image: url('images/main-img-qr.png');
+  background-image: url("images/main-img-qr.png");
   background-repeat: no-repeat;
   background-size: contain;
   background-position: bottom right;
@@ -169,7 +169,33 @@ body.modal-open {
   border-radius: 12px;
   background: transparent;
   cursor: pointer;
+}
 
+.map-hotspot::before,
+.map-hotspot::after,
+.map-info-hotspot::before,
+.map-info-hotspot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.map-hotspot::before,
+.map-info-hotspot::before {
+  box-shadow: 0 0 0 2px rgba(3, 108, 238, 0.55),
+    0 0 16px rgba(3, 108, 238, 0.42);
+  transform: scale(1);
+  animation: map-hotspot-blink 1.45s ease-in-out infinite;
+}
+
+.map-hotspot::after,
+.map-info-hotspot::after {
+  border: 2px solid rgba(3, 108, 238, 0.62);
+  transform: scale(1);
+  animation: map-hotspot-ripple 1.45s ease-out infinite;
+  animation-delay: 0.25s;
 }
 
 .map-hotspot:hover,
@@ -178,6 +204,46 @@ body.modal-open {
 .map-info-hotspot:focus-visible {
   outline: 2px solid rgba(3, 108, 238, 0.8);
   background: rgba(3, 108, 238, 0.12);
+}
+
+@keyframes map-hotspot-blink {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.01);
+  }
+}
+
+@keyframes map-hotspot-ripple {
+  0% {
+    opacity: 0.72;
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(3, 109, 238, 0.164);
+  }
+
+  70% {
+    opacity: 0.18;
+  }
+
+  100% {
+    opacity: 0;
+    transform: scaleX(1.2) scaleY(1.4);
+    box-shadow: 0 0 0 14px rgba(3, 108, 238, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .map-hotspot::before,
+  .map-hotspot::after,
+  .map-info-hotspot::before,
+  .map-info-hotspot::after {
+    animation: none;
+  }
 }
 
 .campuses-page {
@@ -369,14 +435,13 @@ body.modal-open {
   visibility: hidden;
   transform: translateX(24px);
   transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease;
-  background: #FBD85B;
+  background: #fbd85b;
   border-radius: 30px;
   min-height: 400px;
   display: grid;
   grid-template-columns: 1fr 2fr;
   max-width: calc(100% - 200px);
   margin: 0 auto;
-
 }
 
 .student-slide.is-active {
@@ -415,7 +480,7 @@ body.modal-open {
 .student-slide__major,
 .student-slide__award {
   margin: 0;
-  color: #3D6DFF;
+  color: #3d6dff;
   font-size: 18px;
   font-weight: 700;
   line-height: 1.35;
@@ -428,7 +493,7 @@ body.modal-open {
 .student-slide blockquote {
   position: relative;
   margin: 0;
-  color: #F15602;
+  color: #f15602;
   font-size: clamp(22px, 2.5vw, 30px);
   font-weight: 600;
   line-height: 1.35;
@@ -436,14 +501,13 @@ body.modal-open {
 
 .student-slide blockquote::before,
 .student-slide blockquote::after {
-  content: '';
+  content: "";
   position: absolute;
-  background: url('images/icon-quote.svg');
+  background: url("images/icon-quote.svg");
   background-repeat: no-repeat;
   background-size: contain;
   width: 60px;
   height: 70px;
-
 }
 
 .student-slide blockquote::before {
@@ -506,10 +570,12 @@ body.modal-open {
   inset: 0;
   z-index: 120;
   display: none;
-  align-items: flex-start;
+  align-items: center;
   justify-content: center;
   padding: 24px;
   overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
 }
 
 .scholarship-modal.is-open {
@@ -532,15 +598,14 @@ body.modal-open {
 }
 
 .scholarship-modal__close {
-  position: sticky;
-  top: 14px;
+  position: absolute;
+  top: 12px;
+  right: 20px;
   justify-self: end;
-  z-index: 3;
+  z-index: 10;
   width: 38px;
   height: 38px;
   border: 0;
-  margin-top: -38px;
-  margin-right: -12px;
   border-radius: 50%;
   background: #fff;
   color: var(--secondary);
@@ -550,15 +615,68 @@ body.modal-open {
   display: flex;
   align-items: center;
   justify-content: center;
+  border: 1px solid var(--secondary);
+}
+
+.scholarship-stack {
+  --scholarship-stack-height: 500px;
+  position: relative;
+  height: var(--scholarship-stack-height);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+
+.scholarship-stack::-webkit-scrollbar {
+  display: none;
+}
+
+.scholarship-stack__stage {
+  position: sticky;
+  top: 0;
+  height: var(--scholarship-stack-height);
+  overflow: hidden;
+  border-radius: 28px;
+}
+
+.scholarship-stack__spacer {
+  height: calc(var(--scholarship-stack-height) + 150vh);
+  pointer-events: none;
 }
 
 .scholarship-card {
+  position: absolute;
+  inset: 0;
+  z-index: var(--scholarship-sticky-index, 1);
+  transform: translateY(var(--scholarship-stack-offset, 0))
+    scale(var(--scholarship-stack-scale, 1));
+  transform-origin: top center;
+  transition: transform 0.18s ease-out;
+  width: 100%;
+  min-height: var(--scholarship-stack-height);
   overflow: hidden;
   border-radius: 28px;
   background: #0873eb;
   color: #fff;
-  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.28);
-  margin-bottom: 24px;
+  margin-bottom: 0;
+}
+
+.scholarship-card:nth-of-type(1) {
+  --scholarship-sticky-index: 3;
+  --scholarship-stack-scale: 1;
+  --scholarship-stack-offset: 0;
+}
+
+.scholarship-card:nth-of-type(2) {
+  --scholarship-sticky-index: 2;
+  --scholarship-stack-scale: 0.92;
+  --scholarship-stack-offset: 28px;
+}
+
+.scholarship-card:nth-of-type(3) {
+  --scholarship-sticky-index: 1;
+  --scholarship-stack-scale: 0.86;
+  --scholarship-stack-offset: 56px;
 }
 
 .scholarship-card--image {
@@ -595,19 +713,18 @@ body.modal-open {
 .scholarship-card__lead strong,
 .scholarship-card__value strong {
   font-weight: 700;
-  color: #FFB386;
+  color: #ffb386;
 }
 
 .scholarship-card__value {
   margin-bottom: 16px;
 }
 
-
 .scholarship-card h3 {
   margin: 0 0 16px;
   font-size: 20px;
   font-weight: 600;
-  color: #ACD9FF
+  color: #acd9ff;
 }
 
 .scholarship-card ul {
@@ -629,7 +746,7 @@ body.modal-open {
 
 .scholarship-card li strong {
   font-weight: 500;
-  color: #FF985B;
+  color: #ff985b;
 }
 
 .scholarship-card li::before {
@@ -681,18 +798,18 @@ body.modal-open {
 }
 
 .scholarship-card__offer p strong {
-  color: #FFB386
+  color: #ffb386;
 }
 
-.scholarship-card__offer>strong {
+.scholarship-card__offer > strong {
   display: block;
   margin-bottom: 12px;
   font-size: 24px;
   font-weight: 600;
 }
 
-.scholarship-card__offer>strong span {
-  color: #FFB386;
+.scholarship-card__offer > strong span {
+  color: #ffb386;
   font-size: 32px;
   font-weight: 700;
 }
@@ -802,7 +919,7 @@ body.modal-open {
   content: "";
   width: 30px;
   height: 30px;
-  background: url('images/icon-decor-list.svg');
+  background: url("images/icon-decor-list.svg");
   background-repeat: no-repeat;
   background-position: center;
   background-size: contain;
@@ -848,7 +965,7 @@ body.modal-open {
   justify-content: center;
   border-radius: 999px;
   background: #fbd85b;
-  color: #1E1E1E;
+  color: #1e1e1e;
   padding: 0 32px;
   font-size: 16px;
   font-weight: 600;
@@ -956,9 +1073,11 @@ body.modal-open {
 
 .admission-modal__media {
   min-height: 100%;
-  background: linear-gradient(145deg,
-      rgba(240, 123, 7, 0.88),
-      rgba(255, 182, 55, 0.84));
+  background: linear-gradient(
+    145deg,
+    rgba(240, 123, 7, 0.88),
+    rgba(255, 182, 55, 0.84)
+  );
 }
 
 .admission-modal__media img {
@@ -1098,6 +1217,49 @@ body.modal-open {
   padding: 20px 40px;
 }
 
+.fixed-register-cta {
+  position: fixed;
+  top: 50%;
+  right: 0px;
+  z-index: 90;
+  width: 350px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.fixed-register-cta img {
+  width: 100%;
+  height: auto;
+  display: block;
+  animation-name: bounce;
+  animation-delay: 3s;
+  animation-duration: 1s;
+  animation-iteration-count: infinite;
+}
+@keyframes bounce {
+  0%,
+  100%,
+  20%,
+  50%,
+  80% {
+    -webkit-transform: translateY(0);
+    -ms-transform: translateY(0);
+    transform: translateY(0);
+  }
+  40% {
+    -webkit-transform: translateY(-30px);
+    -ms-transform: translateY(-30px);
+    transform: translateY(-30px);
+  }
+  60% {
+    -webkit-transform: translateY(-15px);
+    -ms-transform: translateY(-15px);
+    transform: translateY(-15px);
+  }
+}
 .bottom-stats {
   position: fixed;
   left: 0;
@@ -1151,7 +1313,7 @@ body.modal-open {
   color: #1f2933;
 }
 
-.bottom-stats__item>div {
+.bottom-stats__item > div {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -1206,8 +1368,8 @@ body.modal-open {
     display: block !important;
   }
 
-  .map-frame>.map-hotspot,
-  .map-frame>.map-info-hotspot {
+  .map-frame > .map-hotspot,
+  .map-frame > .map-info-hotspot {
     display: none;
   }
 
@@ -1430,6 +1592,7 @@ body.modal-open {
     display: flex;
     width: fit-content;
     justify-content: center;
+    margin: 0 auto;
   }
 
   .major-modal__visual {
@@ -1513,9 +1676,9 @@ body.modal-open {
     width: 44px;
     height: 44px;
   }
-.student-slide {
-  max-width: 100%;
-}
+  .student-slide {
+    max-width: 100%;
+  }
   .student-showcase {
     min-height: 0;
     padding: 36px 18px 42px;
@@ -1604,16 +1767,23 @@ body.modal-open {
 
   .scholarship-modal {
     padding: 16px;
+    overflow: hidden;
   }
-
+.scholarship-stack__spacer {
+  height: auto;
+}
   .scholarship-modal__dialog {
     gap: 18px;
     padding: 0;
     background-color: transparent;
+    margin-top: -20px;
   }
-
+  .scholarship-stack {
+    --scholarship-stack-height: 90vh;
+  }
   .scholarship-modal__close {
-    top: 8px;
+    position: sticky;
+    top: 5%;
     right: 10px;
     width: 34px;
     height: 34px;
@@ -1625,26 +1795,35 @@ body.modal-open {
   .scholarship-card--talent {
     border-radius: 18px;
     padding: 20px;
+    position: relative;
+    transform: none;
   }
-.scholarship-card--image.scholarship-card--talent {
-  padding-bottom: 20px;
-}
+  .scholarship-stack__stage {
+    position: relative;
+    overflow: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .scholarship-card--image.scholarship-card--talent {
+    padding-bottom: 20px;
+  }
   .scholarship-card--talent {
-
     padding-bottom: 0;
   }
 
   .scholarship-card--image,
   .scholarship-card__top,
   .scholarship-card__bottom {
-    grid-template-columns: 1fr;
-    gap: 18px;
+    display: flex;
+    flex-direction: column;
+    min-height: fit-content;
   }
 
   .scholarship-card__title {
     margin-bottom: 16px;
     font-size: 30px;
-    padding-inline: 40px;
+    padding-inline: 35px;
     text-align: center;
     line-height: 1.3;
   }
@@ -1660,11 +1839,11 @@ body.modal-open {
     text-align: center;
   }
 
-  .scholarship-card__offer>p strong {
+  .scholarship-card__offer > p strong {
     font-size: 20px;
   }
 
-  .scholarship-card__offer>p {
+  .scholarship-card__offer > p {
     justify-content: center;
   }
 
@@ -1726,7 +1905,7 @@ body.modal-open {
     gap: 8px;
   }
 
-  .bottom-stats__item>div {
+  .bottom-stats__item > div {
     gap: 6px;
     justify-content: center;
   }
@@ -1749,7 +1928,6 @@ body.modal-open {
     font-size: 10px;
     grid-column: span 2;
   }
-
 
   .page-main {
     padding-top: 25px;
@@ -1779,7 +1957,9 @@ body.modal-open {
   .page-main::before {
     max-width: 28%;
   }
-
+  .fixed-register-cta {
+    max-width: 50%;
+  }
 }
 
 @media (min-width: 901px) and (max-width: 1180px) {
@@ -1835,7 +2015,7 @@ footer .container {
   padding: 50px 0px;
 }
 
-.footer-wrapper>div {
+.footer-wrapper > div {
   padding-left: 15px;
   padding-right: 15px;
 }
@@ -1949,7 +2129,7 @@ footer .container {
     padding: 0px;
   }
 
-  .footer-wrapper>div {
+  .footer-wrapper > div {
     padding: 0;
   }
 }

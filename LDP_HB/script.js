@@ -2,7 +2,7 @@ const header = document.querySelector(".site-header");
 const menuButton = document.querySelector(".menu-toggle");
 const nav = document.querySelector(".header-nav");
 const modal = document.querySelector("#admissionModal");
-const popupOpenButtons = document.querySelectorAll(".header-nav a:nth-child(2)");
+const popupOpenButtons = document.querySelectorAll("[data-popup-open]");
 const popupCloseButtons = document.querySelectorAll("[data-popup-close]");
 const majorModal = document.querySelector("#majorModal");
 const majorModalTitle = document.querySelector("#majorModalTitle");
@@ -15,6 +15,8 @@ const majorCloseButtons = document.querySelectorAll("[data-major-close]");
 const scholarshipModal = document.querySelector("#scholarshipModal");
 const scholarshipOpenButtons = document.querySelectorAll("[data-scholarship-open]");
 const scholarshipCloseButtons = document.querySelectorAll("[data-scholarship-close]");
+const scholarshipStack = document.querySelector(".scholarship-stack");
+const scholarshipCards = document.querySelectorAll(".scholarship-card");
 
 if (header && menuButton && nav) {
   const closeMenu = () => {
@@ -74,10 +76,95 @@ if (modal) {
 }
 
 if (scholarshipModal) {
+  const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
+
+  const setScholarshipStackHeight = () => {
+    if (!scholarshipStack || scholarshipCards.length === 0) {
+      return;
+    }
+
+    if (window.innerWidth <= 900) {
+      scholarshipStack.style.removeProperty("--scholarship-stack-height");
+      return;
+    }
+
+    scholarshipStack.style.removeProperty("--scholarship-stack-height");
+    const maxCardHeight = Math.max(...Array.from(scholarshipCards).map((card) => card.scrollHeight));
+    scholarshipStack.style.setProperty("--scholarship-stack-height", `${Math.ceil(maxCardHeight)}px`);
+  };
+
+  const updateScholarshipStack = () => {
+    if (!scholarshipStack) {
+      return;
+    }
+
+    let stackProgress = 0;
+
+    if (window.innerWidth <= 900) {
+      return;
+    }
+
+    const maxScroll = Math.max(scholarshipStack.scrollHeight - scholarshipStack.clientHeight, 1);
+    stackProgress = clamp(scholarshipStack.scrollTop / maxScroll, 0, 1);
+    const firstProgress = clamp(stackProgress / 0.5, 0, 1);
+    const secondProgress = clamp((stackProgress - 0.5) / 0.5, 0, 1);
+    const exitOffset = 112;
+    const stackGap = 28;
+
+    scholarshipCards.forEach((card, index) => {
+      if (index === 0) {
+        card.style.setProperty("--scholarship-stack-scale", "1");
+        card.style.setProperty("--scholarship-stack-offset", `${(-exitOffset * firstProgress).toFixed(2)}%`);
+        card.style.setProperty("--scholarship-sticky-index", "3");
+        return;
+      }
+
+      if (index === 1) {
+        const firstEase = 1 - Math.pow(1 - firstProgress, 3);
+        const offset = stackGap * (1 - firstEase);
+        const scale = 0.92 + (1 - 0.92) * firstEase;
+
+        if (secondProgress > 0) {
+          card.style.setProperty("--scholarship-stack-scale", "1");
+          card.style.setProperty("--scholarship-stack-offset", `${(-exitOffset * secondProgress).toFixed(2)}%`);
+          card.style.setProperty("--scholarship-sticky-index", "2");
+          return;
+        }
+
+        card.style.setProperty("--scholarship-stack-scale", scale.toFixed(3));
+        card.style.setProperty("--scholarship-stack-offset", `${offset.toFixed(1)}px`);
+        card.style.setProperty("--scholarship-sticky-index", "2");
+        return;
+      }
+
+      const firstEase = 1 - Math.pow(1 - firstProgress, 3);
+      const secondEase = 1 - Math.pow(1 - secondProgress, 3);
+      const restingScale = 0.84 + (0.92 - 0.84) * firstEase;
+      const restingOffset = stackGap * (2 - firstEase);
+      const activeScale = 0.92 + (1 - 0.92) * secondEase;
+      const activeOffset = stackGap * (1 - secondEase);
+
+      card.style.setProperty("--scholarship-stack-scale", (secondProgress > 0 ? activeScale : restingScale).toFixed(3));
+      card.style.setProperty(
+        "--scholarship-stack-offset",
+        `${(secondProgress > 0 ? activeOffset : restingOffset).toFixed(1)}px`
+      );
+      card.style.setProperty("--scholarship-sticky-index", "1");
+    });
+  };
+
   const openScholarshipPopup = () => {
     scholarshipModal.classList.add("is-open");
     scholarshipModal.setAttribute("aria-hidden", "false");
     document.body.classList.add("modal-open");
+    scholarshipModal.scrollTop = 0;
+    if (scholarshipStack) {
+      scholarshipStack.scrollTop = 0;
+    }
+    requestAnimationFrame(() => {
+      setScholarshipStackHeight();
+      updateScholarshipStack();
+    });
   };
 
   const closeScholarshipPopup = () => {
@@ -88,6 +175,17 @@ if (scholarshipModal) {
 
   scholarshipOpenButtons.forEach((button) => {
     button.addEventListener("click", openScholarshipPopup);
+  });
+
+  scholarshipModal.addEventListener("scroll", updateScholarshipStack);
+
+  if (scholarshipStack) {
+    scholarshipStack.addEventListener("scroll", updateScholarshipStack);
+  }
+
+  window.addEventListener("resize", () => {
+    setScholarshipStackHeight();
+    updateScholarshipStack();
   });
 
   scholarshipCloseButtons.forEach((button) => {
