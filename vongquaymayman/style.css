@@ -828,6 +828,9 @@ footer .container {
   gap: 20px;
   width: 100%;
 }
+.lucky-form-wrapper form input:first-child::placeholder {
+  color: #ff5900;
+}
 .lucky-form-heading {
   display: flex;
   flex-direction: column;
