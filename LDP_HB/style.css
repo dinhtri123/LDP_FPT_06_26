@@ -44,6 +44,10 @@
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
   min-height: 100vh;
@@ -139,6 +143,20 @@ body.modal-open {
   width: min(100%, 914px);
 }
 
+.map-section,
+.map-scroll-anchor {
+  scroll-margin-top: 24px;
+}
+
+.map-scroll-anchor {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
 .map-frame picture {
   display: block;
 }
@@ -169,6 +187,7 @@ body.modal-open {
   border-radius: 12px;
   background: transparent;
   cursor: pointer;
+  border: 2px solid rgba(3, 108, 238, 0.62);
 }
 
 .map-hotspot::before,
@@ -1769,22 +1788,43 @@ body.modal-open {
     padding: 16px;
     overflow: hidden;
   }
-.scholarship-stack__spacer {
-  height: auto;
-}
+
   .scholarship-modal__dialog {
     gap: 18px;
     padding: 0;
     background-color: transparent;
     margin-top: -20px;
   }
+
   .scholarship-stack {
-    --scholarship-stack-height: 90vh;
+    --scholarship-stack-height: min(90vh, 680px);
+    height: var(--scholarship-stack-height);
+    overflow-y: auto;
+    padding-top: 48px;
+    padding-bottom: 18px;
+    -webkit-overflow-scrolling: touch;
   }
-  .scholarship-modal__close {
+
+  .scholarship-stack__stage {
     position: sticky;
-    top: 5%;
-    right: 10px;
+    top: 0;
+    height: var(--scholarship-stack-height);
+    overflow: hidden;
+    display: block;
+    border-radius: 18px;
+  }
+
+  .scholarship-stack__spacer {
+    display: block;
+    height: calc(var(--scholarship-stack-height) + 230vh);
+    pointer-events: none;
+  }
+
+  .scholarship-modal__close {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    left: auto;
     width: 34px;
     height: 34px;
     margin-bottom: 0;
@@ -1795,21 +1835,31 @@ body.modal-open {
   .scholarship-card--talent {
     border-radius: 18px;
     padding: 20px;
-    position: relative;
-    transform: none;
+    position: absolute;
+    inset: 0;
+    bottom: auto;
+    min-height: var(--scholarship-stack-height);
+    margin-bottom: 0;
+    max-height: none;
+    overflow: visible;
+    transform: translateY(var(--scholarship-stack-offset, 0)) scale(var(--scholarship-stack-scale, 1));
+    transform-origin: top center;
   }
-  .scholarship-stack__stage {
-    position: relative;
-    overflow: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
+
+  .scholarship-card--talent .scholarship-card__top {
+    gap: 0;
   }
+
   .scholarship-card--image.scholarship-card--talent {
     padding-bottom: 20px;
+    gap: 0;
   }
   .scholarship-card--talent {
     padding-bottom: 0;
+  }
+
+  .scholarship-card:nth-of-type(3) {
+    padding-bottom: 28px;
   }
 
   .scholarship-card--image,

@@ -17,6 +17,8 @@ const scholarshipOpenButtons = document.querySelectorAll("[data-scholarship-open
 const scholarshipCloseButtons = document.querySelectorAll("[data-scholarship-close]");
 const scholarshipStack = document.querySelector(".scholarship-stack");
 const scholarshipCards = document.querySelectorAll(".scholarship-card");
+const majorConsultButton = document.querySelector(".major-modal__button");
+let openAdmissionPopup = null;
 
 if (header && menuButton && nav) {
   const closeMenu = () => {
@@ -50,6 +52,7 @@ if (modal) {
     modal.setAttribute("aria-hidden", "false");
     document.body.classList.add("modal-open");
   };
+  openAdmissionPopup = openPopup;
 
   const closePopup = () => {
     modal.classList.remove("is-open");
@@ -98,18 +101,30 @@ if (scholarshipModal) {
       return;
     }
 
-    let stackProgress = 0;
-
-    if (window.innerWidth <= 900) {
-      return;
-    }
-
+    const isMobile = window.innerWidth <= 900;
     const maxScroll = Math.max(scholarshipStack.scrollHeight - scholarshipStack.clientHeight, 1);
-    stackProgress = clamp(scholarshipStack.scrollTop / maxScroll, 0, 1);
-    const firstProgress = clamp(stackProgress / 0.5, 0, 1);
-    const secondProgress = clamp((stackProgress - 0.5) / 0.5, 0, 1);
-    const exitOffset = 112;
-    const stackGap = 28;
+    const stackProgress = clamp(scholarshipStack.scrollTop / maxScroll, 0, 1);
+    const firstStepEnd = isMobile ? 0.3 : 0.5;
+    const secondRevealEnd = isMobile ? 0.48 : firstStepEnd;
+    const secondStepEnd = isMobile ? 0.7 : 1;
+    const firstProgress = clamp(stackProgress / firstStepEnd, 0, 1);
+    const secondRevealProgress = isMobile
+      ? clamp((stackProgress - firstStepEnd) / (secondRevealEnd - firstStepEnd), 0, 1)
+      : 0;
+    const secondProgress = clamp((stackProgress - secondRevealEnd) / (secondStepEnd - secondRevealEnd), 0, 1);
+    const finalProgress = isMobile ? clamp((stackProgress - secondStepEnd) / (1 - secondStepEnd), 0, 1) : 0;
+    const exitOffset = isMobile ? 118 : 112;
+    const stackGap = isMobile ? 18 : 28;
+    const secondCardRestScale = isMobile ? 0.8 : 0.9;
+    const thirdCardRestScale = isMobile ? 0.7 : 0.8;
+    const secondCard = scholarshipCards[1];
+    const secondCardReveal = isMobile && secondCard
+      ? Math.max(secondCard.scrollHeight - scholarshipStack.clientHeight + 28, 0)
+      : 0;
+    const finalCard = scholarshipCards[2];
+    const finalCardReveal = isMobile && finalCard
+      ? Math.max(finalCard.scrollHeight - scholarshipStack.clientHeight + 28, 0)
+      : 0;
 
     scholarshipCards.forEach((card, index) => {
       if (index === 0) {
@@ -122,34 +137,37 @@ if (scholarshipModal) {
       if (index === 1) {
         const firstEase = 1 - Math.pow(1 - firstProgress, 3);
         const offset = stackGap * (1 - firstEase);
-        const scale = 0.92 + (1 - 0.92) * firstEase;
+        const scale = secondCardRestScale + (1 - secondCardRestScale) * firstEase;
 
         if (secondProgress > 0) {
           card.style.setProperty("--scholarship-stack-scale", "1");
-          card.style.setProperty("--scholarship-stack-offset", `${(-exitOffset * secondProgress).toFixed(2)}%`);
-          card.style.setProperty("--scholarship-sticky-index", "2");
+          card.style.setProperty(
+            "--scholarship-stack-offset",
+            `calc(${(-exitOffset * secondProgress).toFixed(2)}% - ${(secondCardReveal * (1 - secondProgress)).toFixed(1)}px)`
+          );
+          card.style.setProperty("--scholarship-sticky-index", secondProgress >= 0.98 ? "1" : "2");
           return;
         }
 
         card.style.setProperty("--scholarship-stack-scale", scale.toFixed(3));
-        card.style.setProperty("--scholarship-stack-offset", `${offset.toFixed(1)}px`);
+        card.style.setProperty("--scholarship-stack-offset", `${(offset - secondCardReveal * secondRevealProgress).toFixed(1)}px`);
         card.style.setProperty("--scholarship-sticky-index", "2");
         return;
       }
 
       const firstEase = 1 - Math.pow(1 - firstProgress, 3);
       const secondEase = 1 - Math.pow(1 - secondProgress, 3);
-      const restingScale = 0.84 + (0.92 - 0.84) * firstEase;
+      const restingScale = thirdCardRestScale + (secondCardRestScale - thirdCardRestScale) * firstEase;
       const restingOffset = stackGap * (2 - firstEase);
-      const activeScale = 0.92 + (1 - 0.92) * secondEase;
-      const activeOffset = stackGap * (1 - secondEase);
+      const activeScale = secondCardRestScale + (1 - secondCardRestScale) * secondEase;
+      const activeOffset = stackGap * (1 - secondEase) - finalCardReveal * finalProgress;
 
       card.style.setProperty("--scholarship-stack-scale", (secondProgress > 0 ? activeScale : restingScale).toFixed(3));
       card.style.setProperty(
         "--scholarship-stack-offset",
         `${(secondProgress > 0 ? activeOffset : restingOffset).toFixed(1)}px`
       );
-      card.style.setProperty("--scholarship-sticky-index", "1");
+      card.style.setProperty("--scholarship-sticky-index", finalProgress > 0 ? "3" : "1");
     });
   };
 
@@ -326,6 +344,14 @@ if (majorModal && majorModalTitle && majorModalDesc && majorModalSubtitle && maj
   majorCloseButtons.forEach((button) => {
     button.addEventListener("click", closeMajorPopup);
   });
+
+  if (majorConsultButton && openAdmissionPopup) {
+    majorConsultButton.addEventListener("click", (event) => {
+      event.preventDefault();
+      closeMajorPopup();
+      openAdmissionPopup();
+    });
+  }
 
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && majorModal.classList.contains("is-open")) {
