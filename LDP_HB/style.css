@@ -189,7 +189,9 @@ body.modal-open {
   cursor: pointer;
   border: 2px solid rgba(3, 108, 238, 0.62);
 }
-
+.map-info-hotspot.bg-primary {
+  background-color: #f36f2133;
+}
 .map-hotspot::before,
 .map-hotspot::after,
 .map-info-hotspot::before,
